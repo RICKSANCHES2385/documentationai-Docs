@@ -1,0 +1,129 @@
+---
+title: Core Concepts of the Platform
+description: Learn the foundational elements of Viktor Samaylov to effectively structure and manage your documentation workflows.
+---
+
+## Overview
+
+Viktor Samaylov provides a robust platform for managing documentation. You organize content into spaces, projects, and pages while controlling access and tracking changes. Master these core concepts to build efficient workflows.
+
+<Columns cols={2}>
+  <Card title="Spaces & Hierarchies" icon="layers" href="#spaces">
+    Structure your docs with nested organization.
+  </Card>
+  <Card title="Project Strategies" icon="folder" href="#strategies">
+    Optimize how you group and manage projects.
+  </Card>
+  <Card title="Collaboration" icon="users" href="#collaboration">
+    Work with teams using permissions.
+  </Card>
+  <Card title="Versioning" icon="git-branch" href="#versioning">
+    Track changes with full history.
+  </Card>
+</Columns>
+
+## Documentation Spaces and Hierarchies
+
+Spaces act as top-level containers for your documentation. You create hierarchies with projects inside spaces and pages within projects. This structure supports deep nesting up to five levels.
+
+Use spaces to separate concerns, like one for public docs and another for internal guides.
+
+```mermaid
+graph TD
+    A[Space: Public Docs] --> B[Project: API Reference]
+    B --> C[Page: Endpoints]
+    A --> D[Project: User Guide]
+    D --> E[Page: Quickstart]
+    
+    F[Space: Internal] --> G[Project: Engineering]
+    G --> H[Page: Deployment]
+```
+
+<Callout kind="tip">
+  Start with broad spaces and refine hierarchies as your docs grow.
+</Callout>
+
+## Project Organization Strategies
+
+Choose strategies that fit your team's needs. Common approaches include topic-based, audience-based, or lifecycle-based organization.
+
+<Tabs>
+  <Tab title="Topic-Based" icon="book-open">
+    Group by subject areas.
+    
+    <Expandable title="Example Structure" default-open="true">
+      
+| Level     | Example                  |
+|-----------|--------------------------|
+| Space     | Product Docs             |
+| Project   | Authentication           |
+| Subproject| OAuth Flows              |
+| Page      | Setup Guide              |
+      
+    </Expandable>
+  </Tab>
+  <Tab title="Audience-Based" icon="users">
+    Tailor to user types like developers or admins.
+    
+    ```javascript
+    // Example config for audience filtering
+    const docConfig = {
+      spaces: {
+        developers: { projects: ['api', 'sdk'] },
+        admins: { projects: ['dashboard', 'billing'] }
+      }
+    };
+    ```
+  </Tab>
+</Tabs>
+
+## Collaboration and Permissions
+
+You control access at space, project, and page levels. Assign roles like Viewer, Editor, or Admin.
+
+<Steps>
+  <Step title="Invite Collaborators" icon="user-plus">
+    Navigate to space settings and add users by email.
+  </Step>
+  <Step title="Set Permissions" icon="shield">
+    Choose role: Viewers read only, Editors modify content.
+  </Step>
+  <Step title="Review Changes" icon="eye">
+    Use activity logs to monitor edits.
+  </Step>
+</Steps>
+
+| Role    | Read | Edit | Admin |
+|---------|------|------|-------|
+| Viewer  | ✅   | ❌   | ❌    |
+| Editor  | ✅   | ✅   | ❌    |
+| Admin   | ✅   | ✅   | ✅    |
+
+<Callout kind="alert">
+  Limit Admin roles to trusted team leads to prevent accidental deletions.
+</Callout>
+
+## Versioning and History Tracking
+
+Viktor Samaylov tracks every change with Git-like versioning. You view diffs, revert commits, and branch for experiments.
+
+<CodeGroup tabs="CLI,API">
+  ````bash
+  # Fetch history via CLI
+  viktor history --space public-docs --project api
+  ````
+  ```javascript
+  // API call for versions
+  const versions = await fetch('https://api.example.com/v1/spaces/public-docs/history', {
+    headers: { Authorization: `Bearer ${YOUR_TOKEN}` }
+  });
+  ```
+</CodeGroup>
+
+<Expandable title="Advanced Versioning Workflow">
+  1. Create a branch: `viktor branch create release-v2`
+  2. Merge after review: `viktor merge --from release-v2`
+  3. Tag releases: `viktor tag v1.0.0`
+</Expandable>
+
+Master these concepts to streamline your documentation. Next, explore [Quickstart](/quickstart) for hands-on setup.

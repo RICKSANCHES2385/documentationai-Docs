@@ -1,0 +1,139 @@
+---
+title: Managing and Editing Documentation
+description: Explore practical guides for creating, editing, and maintaining high-quality project documentation on the platform.
+---
+
+## Overview
+
+Create, edit, and organize documentation effectively within the `виктор самойлов` platform. You maintain high-quality docs by following best practices for structure, formatting, and optimization. This guide covers document creation, content structuring, search improvements, and export options.
+
+<Callout kind="tip">
+  Start with a clear outline before writing. Use the platform's MDX support for rich components like `<Callout>` and `<Steps>`.
+</Callout>
+
+## Creating New Documents
+
+Follow these steps to create and publish your first document.
+
+<Steps>
+  <Step title="Access Dashboard" icon="monitor">
+    Log in to `https://dashboard.example.com` and navigate to the Documentation section.
+  </Step>
+  <Step title="Create Document" icon="plus">
+    Click **New Document** and enter a title like "API Reference".
+  </Step>
+  <Step title="Add Frontmatter" icon="edit-3">
+````yaml
+---
+title: API Reference
+description: Complete API documentation
+---
+````
+  </Step>
+  <Step title="Publish" icon="upload">
+    Preview changes, then click **Publish** to make it live.
+  </Step>
+</Steps>
+
+## Formatting Content
+
+Use Markdown and MDX for rich formatting. The platform supports syntax highlighting and components.
+
+<CodeGroup tabs="Markdown,MDX">
+```markdown
+## Heading
+
+- List item
+- Another item
+
+`Inline code`
+```
+
+````mdx
+## Heading with Component
+
+<Callout kind="info">
+  This is a callout.
+</Callout>
+
+**Bold** and _italic_ text.
+````
+</CodeGroup>
+
+Escape special characters in prose, such as `{variable}` or `<100ms`, by wrapping them in backticks.
+
+## Structuring with Sections
+
+Organize content hierarchically for better readability. Always start body content with H2 (##) headings.
+
+<Columns cols={3}>
+  <Card title="Hierarchy" icon="list">
+    Use ## for main sections, ### for subsections. Avoid H1 as titles come from frontmatter.
+  </Card>
+  <Card title="Components" icon="layers">
+    Integrate `<Tabs>`, `<Steps>`, and `<Cards>` to break up text.
+  </Card>
+  <Card title="Lists & Tables" icon="table">
+    Use bullet lists and pipe tables for data.
+
+| Element     | Purpose              |
+|-------------|----------------------|
+| H2 (##)     | Main sections        |
+| Code blocks | Examples             |
+| Components  | Interactive elements |
+  </Card>
+</Columns>
+
+## Optimizing Search and Navigation
+
+Improve discoverability with keywords, links, and metadata.
+
+<Tabs>
+  <Tab title="Keywords" icon="search">
+    Add descriptive titles and use terms users search for, like "API authentication".
+    
+    <Callout kind="info">
+      Include `{search_term}` in headings and frontmatter `description`.
+    </Callout>
+  </Tab>
+  <Tab title="Internal Links" icon="link">
+    Link to other pages: `/quickstart` or `#section-id`.
+    
+    Example: [Quickstart Guide](/quickstart).
+  </Tab>
+  <Tab title="Navigation" icon="menu">
+    Use sidebar menus and Cards for quick jumps.
+  </Tab>
+</Tabs>
+
+## Exporting and Sharing Options
+
+Export docs for offline use or sharing.
+
+<Expandable title="Export Formats" default-open="true">
+  Choose from PDF, HTML, or Markdown.
+
+  ```bash
+  # Command-line export
+  docs export managing-content.mdx --format=pdf
+  ```
+</Expandable>
+
+<Expandable title="Advanced Sharing" default-open="false">
+  Generate public links or embed via iframe.
+  
+  ```
+  <Iframe src="https://docs.example.com/managing-content" />
+  ```
+</Expandable>
+
+```mermaid
+graph TD
+    A[Create Doc] --> B[Structure]
+    B --> C[Optimize]
+    C --> D[Export/Share]
+```
+
+<Callout kind="success">
+  Regularly review and update docs. Link to [Changelog](/changelog) for platform updates.
+</Callout>

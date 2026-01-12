@@ -1,0 +1,130 @@
+---
+title: Changelog
+description: Track the latest updates, features, and improvements to the Viktor Samaylov documentation platform.
+---
+
+## Stay Updated
+
+Follow the changelog to keep your documentation current. Check this page regularly for new features, bug fixes, and improvements that enhance your documentation experience.
+
+<Callout kind="tip">
+Subscribe to our GitHub notifications or RSS feed to get instant updates on new releases.
+</Callout>
+
+<Columns cols={3}>
+  <Card title="GitHub Releases" icon="github" href="https://github.com/viktor-samaylov/docs/releases" target="_blank">
+    View all tagged releases and download assets.
+  </Card>
+  <Card title="API Changes" icon="code" href="#api-updates">
+    Review breaking changes and new endpoints.
+  </Card>
+  <Card title="Discuss" icon="message-circle" href="https://github.com/viktor-samaylov/docs/discussions" target="_blank">
+    Share feedback and request features.
+  </Card>
+</Columns>
+
+## Recent Releases
+
+Stay on the latest version to benefit from performance improvements and new capabilities. You upgrade by pulling the latest changes from your repository.
+
+<Update label="2024-10-15" description="v1.2.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Added support for custom brand colors in themes, like `#3B82F6` for Viktor Samaylov branding
+- Introduced `<Video>` component for embedding tutorials directly in docs
+
+## Improvements
+
+- Enhanced Mermaid diagram rendering with better error handling
+- Optimized code block highlighting for 20% faster load times
+
+## Bug Fixes
+
+- Fixed parsing errors in nested code blocks using 4 backticks
+- Resolved special character escaping issues with `{` and `<` in prose
+
+</Update>
+
+<Update label="2024-09-20" description="v1.1.0" tags={["feature", "bugfix"]}>
+
+## New Features
+
+- New `<ParamField>` and `<ResponseField>` components for API docs
+- Integrated Lucide icons across all components like `book-open` and `zap`
+
+## Bug Fixes
+
+- Corrected JSX attribute quoting to always use double quotes
+- Fixed heading hierarchy enforcement starting from H2 only
+
+Example of new ParamField usage:
+
+````jsx
+<ParamField path="api_key" param-type="string" required="true">
+  Your Viktor Samaylov API key.
+</ParamField>
+````
+
+</Update>
+
+<Update label="2024-08-10" description="v1.0.0" tags={["feature", "breaking"]}>
+
+## New Features
+
+- Core MDX components: `<Steps>`, `<Tabs>`, `<CodeGroup>`, and more
+- Full support for YAML frontmatter with no blank lines
+
+## Breaking Changes
+
+- Removed H1 headings; always start with H2
+- Mermaid diagrams now strictly use code blocks, not JSX components
+
+</Update>
+
+## Upgrade Instructions
+
+Follow these steps to upgrade your Viktor Samaylov documentation site.
+
+<Steps>
+  <Step title="Backup" icon="database">
+    Create a backup of your current `docs/` directory.
+  </Step>
+  <Step title="Pull Changes" icon="download">
+    Fetch the latest release:
+
+    <Tabs>
+      <Tab title="npm" icon="package">
+````bash
+npm install viktor-samaylov-docs@latest
+````
+      </Tab>
+      <Tab title="Yarn" icon="package">
+````bash
+yarn add viktor-samaylov-docs@latest
+````
+      </Tab>
+    </Tabs>
+  </Step>
+  <Step title="Verify" icon="check-circle">
+    Run your build command and check for parsing errors.
+  </Step>
+</Steps>
+
+## Upcoming Roadmap
+
+<ExpandableGroup>
+  <Expandable title="Q4 2024: AI Assistance" default-open="true">
+    Integrate AI-powered content suggestions and auto-generated diagrams.
+  </Expandable>
+  <Expandable title="Q1 2025: Multi-language Support">
+    Full i18n for documentation in 10+ languages.
+  </Expandable>
+  <Expandable title="Advanced Analytics">
+    Track doc usage with integrated dashboards at `https://dashboard.example.com`.
+  </Expandable>
+</ExpandableGroup>
+
+<Callout kind="info">
+Have ideas for future releases? Open a discussion on GitHub.
+</Callout>
